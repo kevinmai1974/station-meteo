@@ -1,0 +1,781 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-05-29T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "wrk_projet_final_station_meteo",
+      "parentId": null,
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "name": "Projet final - Station météo",
+      "description": "Collection Insomnia pour tester l'authentification, les rôles, les alertes, les statistiques et les erreurs.",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_projet_final_station_meteo",
+      "parentId": "wrk_projet_final_station_meteo",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000",
+        "token_admin": "",
+        "token_operateur": "",
+        "token_lecteur": "",
+        "alerte_id": "000000000000000000000000"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "token_admin",
+          "token_operateur",
+          "token_lecteur",
+          "alerte_id"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1780089227961,
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_cea7611a5b1d",
+      "parentId": "wrk_projet_final_station_meteo",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "name": "1 - Authentification",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_5c8f4b88069b",
+      "parentId": "wrk_projet_final_station_meteo",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "name": "2 - Alertes",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -900,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_80fc66161bcb",
+      "parentId": "wrk_projet_final_station_meteo",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "name": "3 - Statistiques",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -800,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_10a959c40370",
+      "parentId": "wrk_projet_final_station_meteo",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "name": "4 - Cas d'erreur",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -700,
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_77bb48c956a9",
+      "parentId": "fld_cea7611a5b1d",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/auth/connexion",
+      "name": "Connexion administrateur",
+      "description": "Copier le token de la réponse dans l'environnement: token_admin.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"courriel\": \"administrateur@cours.qc.ca\",\n  \"motDePasse\": \"Motdepasse1!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_99c5035b292d",
+      "parentId": "fld_cea7611a5b1d",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/auth/connexion",
+      "name": "Connexion opérateur",
+      "description": "Copier le token de la réponse dans l'environnement: token_operateur.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"courriel\": \"operateur@cours.qc.ca\",\n  \"motDePasse\": \"Motdepasse1!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -990,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_03426343b28a",
+      "parentId": "fld_cea7611a5b1d",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/auth/connexion",
+      "name": "Connexion lecteur",
+      "description": "Copier le token de la réponse dans l'environnement: token_lecteur.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"courriel\": \"lecteur@cours.qc.ca\",\n  \"motDePasse\": \"Motdepasse1!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -980,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_2b0e7c7fa72b",
+      "parentId": "fld_cea7611a5b1d",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/auth/moi",
+      "name": "Profil courant - admin",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -970,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_dac86ff70940",
+      "parentId": "fld_cea7611a5b1d",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/auth/inscription",
+      "name": "Inscription nouvel utilisateur",
+      "description": "",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"courriel\": \"nouveau@cours.qc.ca\",\n  \"nom\": \"Nouvel utilisateur\",\n  \"motDePasse\": \"Motdepasse1!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -960,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_5e94731d445c",
+      "parentId": "fld_5c8f4b88069b",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes",
+      "name": "Lister alertes - admin",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -900,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_c58609c03dd3",
+      "parentId": "fld_5c8f4b88069b",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes?niveau=critique&page=1&limit=10",
+      "name": "Lister alertes filtrées critique",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -890,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_7a3c3b138d9c",
+      "parentId": "fld_5c8f4b88069b",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes/{{ _.alerte_id }}",
+      "name": "Obtenir une alerte par id",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -880,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_63f2758d4e5e",
+      "parentId": "fld_5c8f4b88069b",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes",
+      "name": "Créer une alerte - opérateur",
+      "description": "Copier l'id de l'alerte créée dans l'environnement: alerte_id.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"source\": \"Station météo\",\n  \"type\": \"temperature\",\n  \"niveau\": \"critique\",\n  \"message\": \"Température trop élevée détectée dans la salle serveur\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_operateur }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -870,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_ab4e9ebdcf5a",
+      "parentId": "fld_5c8f4b88069b",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes/{{ _.alerte_id }}/resolue",
+      "name": "Résoudre une alerte - opérateur",
+      "description": "",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_operateur }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -860,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_185694be018f",
+      "parentId": "fld_5c8f4b88069b",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes",
+      "name": "Créer une alerte à supprimer - admin",
+      "description": "Copier l'id de l'alerte créée dans l'environnement: alerte_id.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"source\": \"Test audit\",\n  \"type\": \"test\",\n  \"niveau\": \"info\",\n  \"message\": \"Alerte pour tester la suppression\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -850,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_c12495bb733f",
+      "parentId": "fld_5c8f4b88069b",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes/{{ _.alerte_id }}",
+      "name": "Supprimer une alerte - admin",
+      "description": "",
+      "method": "DELETE",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -840,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_96061c60cad0",
+      "parentId": "fld_80fc66161bcb",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/statistiques",
+      "name": "Statistiques - admin",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_069919bd4979",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes",
+      "name": "401 - Alertes sans jeton",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -700,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_28beae5b0b81",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/auth/moi",
+      "name": "401 - Profil sans jeton",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -690,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_5212f40f1841",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes",
+      "name": "403 - Lecteur essaie de créer",
+      "description": "",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"source\": \"Interdit\",\n  \"type\": \"test\",\n  \"niveau\": \"info\",\n  \"message\": \"Le lecteur ne devrait pas pouvoir créer cette alerte\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_lecteur }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -680,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_7d04d9c43913",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes/{{ _.alerte_id }}",
+      "name": "403 - Opérateur essaie de supprimer",
+      "description": "",
+      "method": "DELETE",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_operateur }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -670,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_0ceebb61da64",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes?niveau=urgent",
+      "name": "400 - Niveau invalide",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -660,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_887db8196d69",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes",
+      "name": "400 - Création invalide",
+      "description": "",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"source\": \"A\",\n  \"type\": \"\",\n  \"niveau\": \"urgent\",\n  \"message\": \"x\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -650,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_b71cd1eb6814",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/alertes/000000000000000000000000",
+      "name": "404 - Alerte introuvable",
+      "description": "",
+      "method": "GET",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token_admin }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -640,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_f79068159ae2",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/auth/inscription",
+      "name": "409 - Courriel déjà inscrit",
+      "description": "",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"courriel\": \"lecteur@cours.qc.ca\",\n  \"nom\": \"Lecteur doublon\",\n  \"motDePasse\": \"Motdepasse1!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -630,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_668d3aac3394",
+      "parentId": "fld_10a959c40370",
+      "modified": 1780089227961,
+      "created": 1780089227961,
+      "url": "{{ _.base_url }}/api/auth/connexion",
+      "name": "401 - Mauvais mot de passe",
+      "description": "",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"courriel\": \"administrateur@cours.qc.ca\",\n  \"motDePasse\": \"mauvais\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -620,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    }
+  ]
+}

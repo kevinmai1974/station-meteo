@@ -1,0 +1,9 @@
+{
+  "name": "agent-alertes",
+  "version": "1.0.0",
+  "description": "Agent IoT simulé pour publier des alertes météo",
+  "main": "publier.js",
+  "scripts": {
+    "start": "node publier.js"
+  }
+}
